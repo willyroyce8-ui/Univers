@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Soleil Test</title>
+<style>
+body { margin:0; overflow:hidden; background:black; }
+</style>
+</head>
+<body>
+
+<script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.module.js";
+import { OrbitControls } from "https://cdn.jsdelivr.net/npm/three@0.152.2/examples/jsm/controls/OrbitControls.js";
+
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(
+75,
+window.innerWidth/window.innerHeight,
+0.1,
+5000
+);
+
+camera.position.set(0,0,400);
+
+const renderer = new THREE.WebGLRenderer({ antialias:true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+document.body.appendChild(renderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.minDistance = 120;
+controls.maxDistance = 2000;
+
+const light = new THREE.PointLight(0xffaa00, 3);
+light.position.set(0,0,0);
+scene.add(light);
+
+// Soleil sans texture externe
+const sunGeometry = new THREE.SphereGeometry(80, 64, 64);
+const sunMaterial = new THREE.MeshBasicMaterial({
+color: 0xffaa00
+});
+
+const sun = new THREE.Mesh(sunGeometry, sunMaterial);
+scene.add(sun);
+
+function animate(){
+requestAnimationFrame(animate);
+sun.rotation.y += 0.002;
+controls.update();
+renderer.render(scene,camera);
+}
+
+animate();
+</script>
+
+</body>
+</html>
